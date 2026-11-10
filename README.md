@@ -209,7 +209,8 @@ Modulator remains available for older patches.
   are saved in presets. Set Quarter Turns to 0 to reset rotation.
 - **Scale** uses 0–1, default 1 (original size); 0 collapses every contour to the
   canvas center. Scaling is uniform about the same center as rotation.
-- **Rotate** uses −1…1 for −90°…90°, default 0. Positive angles turn clockwise.
+- **Rotate** uses 0…1 for 0°…360°, default 0. Rotation turns clockwise
+  (0.25 = 90°, 0.5 = 180°, 0.75 = 270°, 1 = a full turn).
   This angle adds to the rotation applied with Rotate90º.
 - **MoveX / MoveY** use −1…1, default 0. Values are fractions of the full canvas
   width/height; positive moves right/down. With Normalize off, those offsets are

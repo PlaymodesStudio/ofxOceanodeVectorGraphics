@@ -34,7 +34,8 @@ int main(int argc, char **argv) {
     auto &moveY = p.get<float>("MoveY");
     assert(scale == 1 && angle == 0 && moveX == 0 && moveY == 0);
     near(scale.getMin(), 0); near(scale.getMax(), 1);
-    for (auto* control : {&angle, &moveX, &moveY}) {
+    near(angle.getMin(), 0); near(angle.getMax(), 1);
+    for (auto* control : {&moveX, &moveY}) {
         near(control->getMin(), -1); near(control->getMax(), 1);
     }
     auto &turns = node.getInspectorParameterGroup().get<int>("Quarter Turns");
@@ -104,7 +105,7 @@ int main(int argc, char **argv) {
     turns = 0; flipX = false; flipY = false; normalize = true;
     assert(x.get() == originalX && y.get() == originalY);
 
-    // Continuous controls: neutral defaults, signed angle/translation and size.
+    // Continuous controls: neutral defaults, full-turn angle, signed translation and size.
     scale = .5f;
     near(x->front(), .3f); near(y->front(), .3f);
     scale = 0;
@@ -112,11 +113,17 @@ int main(int argc, char **argv) {
         if (originalX[i] != -1) { near(x->at(i), .5f); near(y->at(i), .5f); }
     }
     scale = 1;
-    angle = 1;
+    angle = .25f;
     near(x->at(1), .7f); near(y->at(1), .2f);
-    angle = -1;
-    near(x->at(1), .3f); near(y->at(1), .8f);
     angle = .5f;
+    near(x->at(1), .8f); near(y->at(1), .7f);
+    angle = .75f;
+    near(x->at(1), .3f); near(y->at(1), .8f);
+    angle = 1;
+    for (size_t i = 0; i < x->size(); ++i) {
+        near(x->at(i), originalX[i]); near(y->at(i), originalY[i]);
+    }
+    angle = .125f;
     near(x->front(), .5f); near(y->front(), .5f - .4f * std::sqrt(2.0f));
     angle = 0;
     order.clear();
@@ -130,7 +137,7 @@ int main(int argc, char **argv) {
     assert(x.get() == originalX && y.get() == originalY);
 
     // Quarter turns + continuous rotation, then flip/scale, then translation.
-    rotate.trigger(); angle = -.5f; flipX = true;
+    rotate.trigger(); angle = .875f; flipX = true;
     scale = .5f; moveX = .2f; moveY = -.1f;
     const float combinedY = .5f - .2f * std::sqrt(2.0f) - .1f;
     near(x->front(), .7f); near(y->front(), combinedY);
@@ -149,7 +156,7 @@ int main(int argc, char **argv) {
     moveX = .25f; moveY = -.5f;
     normalize = false;
     near(x->front(), 110); near(y->front(), -20);
-    angle = 1;
+    angle = .25f;
     near(x->front(), 170); near(y->front(), -40);
     scale = 1; angle = 0; moveX = 0; moveY = 0; normalize = true;
     assert(x.get() == originalX && y.get() == originalY);

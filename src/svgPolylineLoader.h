@@ -25,7 +25,7 @@ public:
         addParameter(flipX.set("FlipX", false));
         addParameter(flipY.set("FlipY", false));
         addParameter(scale.set("Scale", 1.0f, 0.0f, 1.0f));
-        addParameter(rotate.set("Rotate", 0.0f, -1.0f, 1.0f));
+        addParameter(rotate.set("Rotate", 0.0f, 0.0f, 1.0f));
         addParameter(moveX.set("MoveX", 0.0f, -1.0f, 1.0f));
         addParameter(moveY.set("MoveY", 0.0f, -1.0f, 1.0f));
         addInspectorParameter(quarterTurns.set("Quarter Turns", 0, 0, 3));
@@ -158,8 +158,8 @@ private:
         // Move remains a fraction of the viewport even with Normalize disabled.
         const float offsetX = moveX.get() * (normalize ? 1.0f : svg.getWidth());
         const float offsetY = moveY.get() * (normalize ? 1.0f : svg.getHeight());
-        constexpr float halfPi = 1.57079632679489661923f;
-        const float angle = rotate.get() * halfPi;
+        constexpr float twoPi = 6.28318530717958647692f;
+        const float angle = rotate.get() * twoPi;
         const float cosine = std::cos(angle), sine = std::sin(angle);
         auto appendVertex = [&](const glm::vec3 &vertex) {
             float x = vertex.x * scaleX, y = vertex.y * scaleY;
