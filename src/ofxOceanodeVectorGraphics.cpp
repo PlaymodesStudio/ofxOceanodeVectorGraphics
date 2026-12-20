@@ -50,6 +50,7 @@
 #include "trimGroupPaths.h"
 #include "trimPathSequential.h"
 #include "trimPathsPro.h"
+#include "pathSplitter.h"
 
 namespace ofxOceanodeVectorGraphics{
 void registerModels(ofxOceanode &o){
@@ -94,6 +95,7 @@ void registerModels(ofxOceanode &o){
 	o.registerModel<trimGroupPaths>("Vector Graphics");
 	o.registerModel<trimPathSequential>("Vector Graphics");
 	o.registerModel<trimPathsPro>("Vector Graphics");
+	o.registerModel<pathSplitter>("Vector Graphics");
 }
 void registerType(ofxOceanode &o, bool withTexture){
 	o.registerType<ofPolyline>("Polyline");
